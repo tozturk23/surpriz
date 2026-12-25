@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14070e" />
+  <title>Çağla, Sana Bir Sorum Var…</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Control -->
+  <div class="top-controls">
+    <button
+      type="button"
+      class="icon-btn"
+      id="customize-btn"
+      aria-label="Sayfayı kişiselleştir"
+      title="Özelleştir &amp; Paylaş"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3Z" />
+        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <!-- Stage 1: Envelope Intro -->
+    <section class="intro-view active" id="intro-view" aria-label="Sürpriz zarf">
+      <p class="eyebrow intro-eyebrow" id="intro-greeting">Çağla, sana küçük bir şey hazırladım</p>
+
+      <button
+        type="button"
+        class="envelope-btn"
+        id="envelope-btn"
+        aria-label="Zarfı aç"
+      >
+        <div class="envelope">
+          <div class="envelope-glow"></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="letter-mini-heart" aria-hidden="true">&#10084;</span>
+            <span class="letter-lines"></span>
+            <span class="letter-lines short"></span>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 36 36" class="seal-heart">
+              <path
+                d="M18 29.5c-.5 0-1-.2-1.4-.5C11.2 24.5 6 19.8 6 13.8 6 9.8 9.1 6.7 13 6.7c2.1 0 4.1 1 5 2.7.9-1.7 2.9-2.7 5-2.7 3.9 0 7 3.1 7 7.1 0 6-5.2 10.7-10.6 15.2-.4.3-.9.5-1.4.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+        </div>
+      </button>
+
+      <p class="intro-hint">Açmak için mühre dokun</p>
+    </section>
+
+    <!-- Stage 2: Proposal Card -->
+    <section class="card proposal-card" id="proposal-view" aria-hidden="true">
+      <div class="card-shine" aria-hidden="true"></div>
+
+      <!-- Expressive Interactive Heart Mascot -->
+      <div class="mascot-wrap" id="mascot" data-mood="hopeful" aria-hidden="true">
+        <div class="mascot-halo"></div>
+        <svg class="mascot-svg" viewBox="0 0 180 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="heartBodyGrad" cx="38%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#ffb8ce" />
+              <stop offset="42%" stop-color="#ff6b98" />
+              <stop offset="86%" stop-color="#be255b" />
+              <stop offset="100%" stop-color="#87143e" />
+            </radialGradient>
+            <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd1e1" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#ff7ba6" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Floating mini sparkles -->
+          <g class="mascot-sparkles">
+            <path d="M26 38 L28.5 31 L31 38 L38 40.5 L31 43 L28.5 50 L26 43 L19 40.5 Z" fill="#ffe1a8" />
+            <path d="M150 28 L152 23 L154 28 L159 30 L154 32 L152 37 L150 32 L145 30 Z" fill="#ffd1dc" />
+            <circle cx="145" cy="112" r="3" fill="#ffe1a8" opacity="0.85" />
+            <circle cx="34" cy="114" r="2.5" fill="#ff9ebb" opacity="0.8" />
+          </g>
+
+          <!-- Main Heart Body -->
+          <g class="mascot-body">
+            <path
+              d="M90 142C86.8 142 83.7 140.9 81.2 138.8C50.4 113.4 18 87.2 18 53.5C18 30.8 36.2 12.5 58.6 12.5C71.5 12.5 83.2 18.8 90 28.7C96.8 18.8 108.5 12.5 121.4 12.5C143.8 12.5 162 30.8 162 53.5C162 87.2 129.6 113.4 98.8 138.8C96.3 140.9 93.2 142 90 142Z"
+              fill="url(#heartBodyGrad)"
+            />
+            <!-- Specular soft highlight -->
+            <ellipse cx="56" cy="40" rx="18" ry="10" transform="rotate(-28 56 40)" fill="#fff" opacity="0.28" />
+            <circle cx="44" cy="56" r="4" fill="#fff" opacity="0.22" />
+
+            <!-- Blushing Cheeks -->
+            <ellipse class="cheek cheek-l" cx="52" cy="78" rx="13" ry="8" fill="url(#cheekGrad)" />
+            <ellipse class="cheek cheek-r" cx="128" cy="78" rx="13" ry="8" fill="url(#cheekGrad)" />
+
+            <!-- Normal / Tracking Eyes -->
+            <g class="eyes-normal">
+              <g class="eye-group" transform="translate(65, 66)">
+                <ellipse cx="0" cy="0" rx="8.5" ry="10" fill="#2c0918" />
+                <g class="pupil" id="pupil-l">
+                  <circle cx="-2.4" cy="-3.2" r="3.4" fill="#fff" />
+                  <circle cx="2.6" cy="3.2" r="1.4" fill="#ffe6f0" />
+                </g>
+              </g>
+              <g class="eye-group" transform="translate(115, 66)">
+                <ellipse cx="0" cy="0" rx="8.5" ry="10" fill="#2c0918" />
+                <g class="pupil" id="pupil-r">
+                  <circle cx="-2.4" cy="-3.2" r="3.4" fill="#fff" />
+                  <circle cx="2.6" cy="3.2" r="1.4" fill="#ffe6f0" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Happy / Celebration Arc Eyes -->
+            <g class="eyes-happy">
+              <path d="M55 68 Q65 56 75 68" stroke="#2c0918" stroke-width="5.2" stroke-linecap="round" fill="none" />
+              <path d="M105 68 Q115 56 125 68" stroke="#2c0918" stroke-width="5.2" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Eyebrows (visible on worried/sad moods) -->
+            <g class="eyebrows">
+              <path d="M55 50 Q64 54 73 48" stroke="#4a0f28" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M107 48 Q116 54 125 50" stroke="#4a0f28" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Mouth variants -->
+            <path class="mouth mouth-smile" d="M79 84 Q90 95 101 84" stroke="#2c0918" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path class="mouth mouth-open" d="M77 83 Q90 102 103 83 Z" fill="#5e0d2e" stroke="#2c0918" stroke-width="2.5" stroke-linejoin="round" />
+            <path class="mouth mouth-sad" d="M80 91 Q90 83 100 91" stroke="#2c0918" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <circle class="mouth mouth-o" cx="90" cy="87" r="5.5" fill="#4a0f28" />
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="proposal-title" id="proposal-title">
+        Çağla, baş başa bi <span class="accent-italic">FaceTime?</span>
+      </h1>
+
+      <p class="proposal-sub" id="proposal-sub">
+        Bir sorum var Çağla, ama cevabını tahmin ediyorum gibi…
+      </p>
+
+      <div class="actions" id="actions-row">
+        <button type="button" class="btn btn-yes" id="yes-btn">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span class="btn-label">EVET</span>
+        </button>
+
+        <div class="no-slot" id="no-slot">
+          <button type="button" class="btn btn-no" id="no-btn">
+            <span class="btn-label" id="no-label">HAYIR</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Day & Phone Planner -->
+    <section class="card finale-card" id="finale-view" aria-hidden="true">
+      <div class="card-shine" aria-hidden="true"></div>
+
+      <div class="celebration-heart" aria-hidden="true">
+        <svg viewBox="0 0 120 108" fill="none">
+          <defs>
+            <linearGradient id="finalHeartGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#ffd5e5" />
+              <stop offset="40%" stop-color="#ff6595" />
+              <stop offset="100%" stop-color="#b91d58" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M60 100C57.5 100 55.1 99.1 53.2 97.5C30.8 78.9 10 60 10 36.2C10 20.6 22.4 8 37.8 8C46.9 8 55.1 12.6 60 19.6C64.9 12.6 73.1 8 82.2 8C97.6 8 110 20.6 110 36.2C110 60 89.2 78.9 66.8 97.5C64.9 99.1 62.5 100 60 100Z"
+            fill="url(#finalHeartGrad)"
+          />
+          <ellipse cx="36" cy="27" rx="12" ry="6.5" transform="rotate(-28 36 27)" fill="#fff" opacity="0.34" />
+        </svg>
+      </div>
+
+      <h2 class="finale-title" id="finale-title">
+        Hangi gün <span class="accent-italic">yapalım?</span>
+      </h2>
+
+      <p class="finale-note" id="finale-note" aria-live="polite"></p>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Day Picker + Phone Form -->
+      <form class="plan-form" id="plan-form" novalidate>
+        <div class="days-grid" id="days-grid" role="group" aria-label="Haftanın günleri"></div>
+
+        <div class="phone-wrap" id="phone-wrap" hidden>
+          <label class="phone-label" for="phone-input">
+            <span id="phone-prompt">Numaranı yaz, ordan haberleşelim :)</span>
+          </label>
+          <div class="phone-row">
+            <input
+              type="tel"
+              id="phone-input"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="05XX XXX XX XX"
+              maxlength="18"
+            />
+            <button type="submit" class="btn-confirm" id="confirm-btn" aria-label="Tamam" title="Tamam">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </button>
+          </div>
+          <p class="phone-error" id="phone-error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <!-- Confirmed Plan Ticket -->
+      <div class="ticket" id="date-ticket" hidden>
+        <div class="ticket-notch left" aria-hidden="true"></div>
+        <div class="ticket-notch right" aria-hidden="true"></div>
+        <div class="ticket-inner">
+          <span class="ticket-label">FACETIME PLANI TAMAM</span>
+          <strong class="ticket-plan" id="ticket-plan">—</strong>
+          <span class="ticket-message" id="ticket-message">—</span>
+          <span class="ticket-meta" id="ticket-meta">—</span>
+        </div>
+        <div class="ticket-actions" id="ticket-fallback" hidden>
+          <a class="btn-small btn-wa" id="wa-share-btn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp’tan Yaz</a>
+          <button type="button" class="btn-small btn-copy" id="copy-reply-btn">Bilgileri Kopyala</button>
+        </div>
+        <button type="button" class="edit-plan-btn" id="edit-plan-btn">Günü veya numarayı değiştir</button>
+      </div>
+
+      <button type="button" class="replay-link" id="replay-btn">
+        Baştan izle
+      </button>
+    </section>
+  </main>
+
+  <!-- Customization Modal -->
+  <div class="modal-backdrop" id="custom-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">Kişiselleştir &amp; Paylaş</h3>
+          <p class="modal-sub">Bu sayfayı tek tıkla özel bir linke dönüştür.</p>
+        </div>
+        <button type="button" class="close-btn" id="close-modal-btn" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="custom-form" class="custom-form">
+        <div class="field-row">
+          <label class="field">
+            <span>Kime?</span>
+            <input type="text" id="input-to" maxlength="32" placeholder="Çağla" />
+          </label>
+          <label class="field">
+            <span>Kimden?</span>
+            <input type="text" id="input-from" maxlength="32" placeholder="İsteğe bağlı" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Soru</span>
+          <input type="text" id="input-question" maxlength="80" placeholder="Çağla, baş başa bi FaceTime?" />
+        </label>
+        <label class="field">
+          <span>Evet dedikten sonraki not</span>
+          <textarea id="input-note" rows="3" maxlength="240" placeholder="Bana en uygun günü seç Çağla, numaranı bırak, o gün seni arayayım :)"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-small btn-primary">Önizle</button>
+          <button type="button" class="btn-small btn-copy" id="copy-link-btn">Özel Linki Kopyala</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
